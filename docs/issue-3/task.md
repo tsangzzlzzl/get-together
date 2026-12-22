@@ -10,7 +10,7 @@
 - [x] T8 web 测试（RED→GREEN）：`tests/test_travel_web.py`（真实本地端口端到端）
 - [x] T9 技能：`skill/SKILL.md` 增加旅行规划触发与使用说明；README 简要入口
 - [x] T10 自审查（五轴）→ 修复 → 全量测试通过（96 tests OK）
-- [ ] T11 建 PR、Issue 评论、A2A QA
+- [x] T11 建 PR（#5）、Issue 评论（7942573143）、A2A QA（seq 299633）
 - [x] T12 一次性命令验证（后台 Web + curl 生成/编辑/删除/改价 + kill：首页 200，5 天行程 total=10470/预算 5000 超支 5470，新增 90 后 10560，删除恢复 10470，改价后 manual 标注生效）
 
 验收对应：
