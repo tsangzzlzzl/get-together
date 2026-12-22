@@ -1,0 +1,54 @@
+{
+  "_说明": "匹配规则配置（R9 配置抽离）。修改阈值无需改 SKILL.md。",
+  "version": 1,
+  "expired_filter": {
+    "enabled": true,
+    "rule": "活动日期不得早于今天（本地时区）"
+  },
+  "levels": [
+    {
+      "level": 1,
+      "name": "精确匹配",
+      "date_mode": "same_day",
+      "location_mode": "fuzzy_contains",
+      "location_edit_distance_max": 3,
+      "tag_min_overlap": 0
+    },
+    {
+      "level": 2,
+      "name": "标签匹配",
+      "date_mode": "same_day",
+      "city_mode": "same_city",
+      "tag_min_overlap": 1
+    },
+    {
+      "level": 3,
+      "name": "城市匹配",
+      "date_mode": "same_day",
+      "city_mode": "same_city",
+      "tag_min_overlap": 0
+    },
+    {
+      "level": 4,
+      "name": "日期临近",
+      "date_mode": "nearby_days",
+      "nearby_days": 1,
+      "location_mode": "same_location",
+      "tag_min_overlap": 0
+    }
+  ],
+  "ordering": {
+    "group_order": ["exact", "tag", "city", "nearby"],
+    "within_group": ["participant_count_desc"]
+  },
+  "join_rules": {
+    "check_expired": true,
+    "check_full": true,
+    "check_duplicate": true,
+    "check_time_conflict": true
+  },
+  "reminder": {
+    "before_hours": [24, 1],
+    "lateness_wait_minutes": 15
+  }
+}

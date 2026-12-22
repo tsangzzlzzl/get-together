@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+sms_config.json
+.env
+*.bak
+export/
+.DS_Store

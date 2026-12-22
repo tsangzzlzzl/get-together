@@ -1,0 +1,18 @@
+{
+  "_说明": "短信服务非敏感配置模板。推荐：AccessKey 通过环境变量注入（ALIYUN_ACCESS_KEY_ID / ALIYUN_ACCESS_KEY_SECRET），本文件 access_key_* 留空；如需本地兜底可复制为 sms_config.json 填入（已被 .gitignore 排除）",
+  "provider": "aliyun",
+  "aliyun": {
+    "access_key_id": "",
+    "access_key_secret": "",
+    "sign_name": "一路同行",
+    "template_code": "SMS_XXXXXXXXX"
+  },
+  "_获取方式": {
+    "access_key": "阿里云控制台 → RAM访问控制 → 创建AccessKey",
+    "sign_name": "阿里云短信服务 → 国内消息 → 签名管理 → 申请签名「一路同行」",
+    "template_code": "阿里云短信服务 → 国内消息 → 模板管理 → 申请模板",
+    "模板示例": "【一路同行】${name}，你参加的「${activity}」将于${time}在${location}开始，记得准时参加哦！"
+  },
+  "default_template": "【一路同行】${name}，你参加的「${activity}」将于${time}在${location}开始，记得准时参加哦！",
+  "_占位符说明": "模板占位符同时支持  与 {name} 两种写法（脚本会统一替换，不会残留 $）"
+}

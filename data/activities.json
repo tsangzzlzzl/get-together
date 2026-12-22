@@ -1,0 +1,556 @@
+{
+  "activities": [
+    {
+      "id": "act_20260724_nanjing_xuanwu_001",
+      "location": "玄武湖",
+      "city": "南京",
+      "date": "2026-11-12",
+      "time": "14:00",
+      "meeting_point": "玄武湖玄武门正门口",
+      "activity_desc": "玄武湖散步",
+      "tags": [
+        "观光",
+        "公园"
+      ],
+      "creator": {
+        "name": "叮当",
+        "gender": "男",
+        "contact_masked": "188****2356",
+        "contact_encrypted": ""
+      },
+      "participants": [
+        {
+          "name": "叮当",
+          "gender": "男",
+          "joined_at": "2026-07-23T11:31:00+08:00",
+          "contact_masked": "188****2356",
+          "contact_encrypted": ""
+        }
+      ],
+      "status": "open",
+      "max_participants": null,
+      "created_at": "2026-07-23T11:31:00+08:00",
+      "reminder_job_id": "travel_reminder_act_20260724_nanjing_xuanwu_001"
+    },
+    {
+      "id": "act_20260724_nanjing_zijinshan_001",
+      "location": "紫金山",
+      "city": "南京",
+      "date": "2026-11-13",
+      "time": "06:00",
+      "meeting_point": "紫金山索道入口处",
+      "activity_desc": "紫金山晨跑看日出",
+      "tags": [
+        "跑步",
+        "日出"
+      ],
+      "creator": {
+        "name": "阿杰",
+        "gender": "男",
+        "contact_masked": "139****1111",
+        "contact_encrypted": ""
+      },
+      "participants": [
+        {
+          "name": "阿杰",
+          "gender": "男",
+          "joined_at": "2026-07-22T08:00:00+08:00",
+          "contact_masked": "139****1111",
+          "contact_encrypted": ""
+        },
+        {
+          "name": "小鹿",
+          "gender": "女",
+          "joined_at": "2026-07-22T09:00:00+08:00",
+          "contact_masked": "139****1112",
+          "contact_encrypted": ""
+        },
+        {
+          "name": "大鹏",
+          "gender": "男",
+          "joined_at": "2026-07-22T10:00:00+08:00",
+          "contact_masked": "139****1113",
+          "contact_encrypted": ""
+        },
+        {
+          "name": "菲菲",
+          "gender": "女",
+          "joined_at": "2026-07-23T07:00:00+08:00",
+          "contact_masked": "139****1114",
+          "contact_encrypted": ""
+        },
+        {
+          "name": "张大大",
+          "gender": "男",
+          "joined_at": "2026-07-23T15:24:24+08:00",
+          "contact_masked": "133****3333",
+          "contact_encrypted": ""
+        }
+      ],
+      "status": "open",
+      "max_participants": null,
+      "created_at": "2026-07-22T08:00:00+08:00",
+      "reminder_job_id": "dc3462e06aff48a2b4400b64646a439f"
+    },
+    {
+      "id": "act_20260724_nanjing_laomendong_001",
+      "location": "老门东",
+      "city": "南京",
+      "date": "2026-11-14",
+      "time": "11:00",
+      "meeting_point": "老门东牌坊下",
+      "activity_desc": "老门东美食探店",
+      "tags": [
+        "美食",
+        "探店"
+      ],
+      "creator": {
+        "name": "圆圆",
+        "gender": "女",
+        "contact_masked": "138****2221",
+        "contact_encrypted": ""
+      },
+      "participants": [
+        {
+          "name": "圆圆",
+          "gender": "女",
+          "joined_at": "2026-07-21T14:00:00+08:00",
+          "contact_masked": "138****2221",
+          "contact_encrypted": ""
+        },
+        {
+          "name": "小胖",
+          "gender": "男",
+          "joined_at": "2026-07-22T11:00:00+08:00",
+          "contact_masked": "138****2222",
+          "contact_encrypted": ""
+        },
+        {
+          "name": "麦子",
+          "gender": "女",
+          "joined_at": "2026-07-23T09:00:00+08:00",
+          "contact_masked": "138****2223",
+          "contact_encrypted": ""
+        }
+      ],
+      "status": "open",
+      "max_participants": 8,
+      "created_at": "2026-07-21T14:00:00+08:00",
+      "reminder_job_id": null
+    },
+    {
+      "id": "act_20260724_nanjing_zhongshanling_001",
+      "location": "中山陵",
+      "city": "南京",
+      "date": "2026-11-12",
+      "time": "08:00",
+      "meeting_point": "中山陵博爱坊前",
+      "activity_desc": "中山陵徒步登顶",
+      "tags": [
+        "徒步",
+        "观光"
+      ],
+      "creator": {
+        "name": "老周",
+        "gender": "男",
+        "contact_masked": "137****3331",
+        "contact_encrypted": ""
+      },
+      "participants": [
+        {
+          "name": "老周",
+          "gender": "男",
+          "joined_at": "2026-07-20T16:00:00+08:00",
+          "contact_masked": "137****3331",
+          "contact_encrypted": ""
+        },
+        {
+          "name": "阿强",
+          "gender": "男",
+          "joined_at": "2026-07-21T08:00:00+08:00",
+          "contact_masked": "137****3332",
+          "contact_encrypted": ""
+        },
+        {
+          "name": "晓燕",
+          "gender": "女",
+          "joined_at": "2026-07-21T12:00:00+08:00",
+          "contact_masked": "137****3333",
+          "contact_encrypted": ""
+        },
+        {
+          "name": "大山",
+          "gender": "男",
+          "joined_at": "2026-07-22T15:00:00+08:00",
+          "contact_masked": "137****3334",
+          "contact_encrypted": ""
+        },
+        {
+          "name": "莉莉",
+          "gender": "女",
+          "joined_at": "2026-07-23T06:00:00+08:00",
+          "contact_masked": "137****3335",
+          "contact_encrypted": ""
+        },
+        {
+          "name": "清水",
+          "gender": "女",
+          "joined_at": "2026-07-23T15:36:37+08:00",
+          "contact_masked": "155****9999",
+          "contact_encrypted": ""
+        }
+      ],
+      "status": "open",
+      "max_participants": 10,
+      "created_at": "2026-07-20T16:00:00+08:00",
+      "reminder_job_id": "travel_reminder_act_20260724_nanjing_zhongshanling_001"
+    },
+    {
+      "id": "act_20260725_nanjing_mingxiaoling_001",
+      "location": "明孝陵",
+      "city": "南京",
+      "date": "2026-11-13",
+      "time": "09:00",
+      "meeting_point": "明孝陵1号门售票处旁",
+      "activity_desc": "明孝陵赏花漫步",
+      "tags": [
+        "赏花",
+        "观光"
+      ],
+      "creator": {
+        "name": "花姐",
+        "gender": "女",
+        "contact_masked": "136****4441",
+        "contact_encrypted": ""
+      },
+      "participants": [
+        {
+          "name": "花姐",
+          "gender": "女",
+          "joined_at": "2026-07-22T10:00:00+08:00",
+          "contact_masked": "136****4441",
+          "contact_encrypted": ""
+        },
+        {
+          "name": "美美",
+          "gender": "女",
+          "joined_at": "2026-07-22T13:00:00+08:00",
+          "contact_masked": "136****4442",
+          "contact_encrypted": ""
+        },
+        {
+          "name": "阿文",
+          "gender": "男",
+          "joined_at": "2026-07-23T08:00:00+08:00",
+          "contact_masked": "136****4443",
+          "contact_encrypted": ""
+        }
+      ],
+      "status": "open",
+      "max_participants": null,
+      "created_at": "2026-07-22T10:00:00+08:00",
+      "reminder_job_id": null
+    },
+    {
+      "id": "act_20260725_nanjing_qinhuai_001",
+      "location": "秦淮河",
+      "city": "南京",
+      "date": "2026-11-14",
+      "time": "19:00",
+      "meeting_point": "夫子庙泮池码头",
+      "activity_desc": "秦淮河夜游画舫",
+      "tags": [
+        "观光",
+        "旅游"
+      ],
+      "creator": {
+        "name": "小雅",
+        "gender": "女",
+        "contact_masked": "135****5551",
+        "contact_encrypted": ""
+      },
+      "participants": [
+        {
+          "name": "小雅",
+          "gender": "女",
+          "joined_at": "2026-07-20T20:00:00+08:00",
+          "contact_masked": "135****5551",
+          "contact_encrypted": ""
+        },
+        {
+          "name": "阿辉",
+          "gender": "男",
+          "joined_at": "2026-07-21T09:00:00+08:00",
+          "contact_masked": "135****5552",
+          "contact_encrypted": ""
+        },
+        {
+          "name": "思思",
+          "gender": "女",
+          "joined_at": "2026-07-22T14:00:00+08:00",
+          "contact_masked": "135****5553",
+          "contact_encrypted": ""
+        },
+        {
+          "name": "大刘",
+          "gender": "男",
+          "joined_at": "2026-07-23T10:00:00+08:00",
+          "contact_masked": "135****5554",
+          "contact_encrypted": ""
+        }
+      ],
+      "status": "open",
+      "max_participants": 6,
+      "created_at": "2026-07-20T20:00:00+08:00",
+      "reminder_job_id": null
+    },
+    {
+      "id": "act_20260725_nanjing_bowuyuan_001",
+      "location": "南京博物院",
+      "city": "南京",
+      "date": "2026-11-12",
+      "time": "10:00",
+      "meeting_point": "南京博物院正门安检口",
+      "activity_desc": "南京博物院看特展",
+      "tags": [
+        "展览",
+        "博物馆"
+      ],
+      "creator": {
+        "name": "书生",
+        "gender": "男",
+        "contact_masked": "134****6661",
+        "contact_encrypted": ""
+      },
+      "participants": [
+        {
+          "name": "书生",
+          "gender": "男",
+          "joined_at": "2026-07-21T11:00:00+08:00",
+          "contact_masked": "134****6661",
+          "contact_encrypted": ""
+        },
+        {
+          "name": "小艺",
+          "gender": "女",
+          "joined_at": "2026-07-23T07:00:00+08:00",
+          "contact_masked": "134****6662",
+          "contact_encrypted": ""
+        }
+      ],
+      "status": "open",
+      "max_participants": null,
+      "created_at": "2026-07-21T11:00:00+08:00",
+      "reminder_job_id": null
+    },
+    {
+      "id": "act_20260725_nanjing_qixiashan_001",
+      "location": "栖霞山",
+      "city": "南京",
+      "date": "2026-11-13",
+      "time": "07:00",
+      "meeting_point": "栖霞山风景区西门售票处",
+      "activity_desc": "栖霞山徒步登山",
+      "tags": [
+        "徒步",
+        "爬山"
+      ],
+      "creator": {
+        "name": "铁牛",
+        "gender": "男",
+        "contact_masked": "133****7771",
+        "contact_encrypted": ""
+      },
+      "participants": [
+        {
+          "name": "铁牛",
+          "gender": "男",
+          "joined_at": "2026-07-20T06:00:00+08:00",
+          "contact_masked": "133****7771",
+          "contact_encrypted": ""
+        },
+        {
+          "name": "小马",
+          "gender": "男",
+          "joined_at": "2026-07-20T12:00:00+08:00",
+          "contact_masked": "133****7772",
+          "contact_encrypted": ""
+        },
+        {
+          "name": "爬山虎",
+          "gender": "男",
+          "joined_at": "2026-07-21T07:00:00+08:00",
+          "contact_masked": "133****7773",
+          "contact_encrypted": ""
+        },
+        {
+          "name": "云朵",
+          "gender": "女",
+          "joined_at": "2026-07-22T08:00:00+08:00",
+          "contact_masked": "133****7774",
+          "contact_encrypted": ""
+        },
+        {
+          "name": "石头",
+          "gender": "男",
+          "joined_at": "2026-07-23T05:00:00+08:00",
+          "contact_masked": "133****7775",
+          "contact_encrypted": ""
+        },
+        {
+          "name": "蓝天",
+          "gender": "男",
+          "joined_at": "2026-07-23T14:14:58+08:00",
+          "contact_masked": "152****0469",
+          "contact_encrypted": ""
+        }
+      ],
+      "status": "open",
+      "max_participants": 15,
+      "created_at": "2026-07-20T06:00:00+08:00",
+      "reminder_job_id": "travel_reminder_act_20260725_nanjing_qixiashan_001"
+    },
+    {
+      "id": "act_20260726_nanjing_fuzimiao_001",
+      "location": "夫子庙",
+      "city": "南京",
+      "date": "2026-11-14",
+      "time": "10:00",
+      "meeting_point": "夫子庙天下文枢牌坊下",
+      "activity_desc": "夫子庙逛吃之旅",
+      "tags": [
+        "美食",
+        "观光"
+      ],
+      "creator": {
+        "name": "吃货小王",
+        "gender": "男",
+        "contact_masked": "132****8881",
+        "contact_encrypted": ""
+      },
+      "participants": [
+        {
+          "name": "吃货小王",
+          "gender": "男",
+          "joined_at": "2026-07-22T17:00:00+08:00",
+          "contact_masked": "132****8881",
+          "contact_encrypted": ""
+        },
+        {
+          "name": "甜甜",
+          "gender": "女",
+          "joined_at": "2026-07-22T18:00:00+08:00",
+          "contact_masked": "132****8882",
+          "contact_encrypted": ""
+        },
+        {
+          "name": "阿福",
+          "gender": "男",
+          "joined_at": "2026-07-23T09:00:00+08:00",
+          "contact_masked": "132****8883",
+          "contact_encrypted": ""
+        },
+        {
+          "name": "奶茶妹",
+          "gender": "女",
+          "joined_at": "2026-07-23T11:00:00+08:00",
+          "contact_masked": "132****8884",
+          "contact_encrypted": ""
+        }
+      ],
+      "status": "open",
+      "max_participants": 10,
+      "created_at": "2026-07-22T17:00:00+08:00",
+      "reminder_job_id": null
+    },
+    {
+      "id": "act_20260726_nanjing_niushoushan_001",
+      "location": "牛首山",
+      "city": "南京",
+      "date": "2026-11-12",
+      "time": "08:00",
+      "meeting_point": "牛首山东门游客中心",
+      "activity_desc": "牛首山一日游",
+      "tags": [
+        "旅游",
+        "观光"
+      ],
+      "creator": {
+        "name": "老陈",
+        "gender": "男",
+        "contact_masked": "131****9991",
+        "contact_encrypted": ""
+      },
+      "participants": [
+        {
+          "name": "老陈",
+          "gender": "男",
+          "joined_at": "2026-07-21T09:00:00+08:00",
+          "contact_masked": "131****9991",
+          "contact_encrypted": ""
+        },
+        {
+          "name": "红姐",
+          "gender": "女",
+          "joined_at": "2026-07-22T10:00:00+08:00",
+          "contact_masked": "131****9992",
+          "contact_encrypted": ""
+        },
+        {
+          "name": "小光",
+          "gender": "男",
+          "joined_at": "2026-07-23T08:00:00+08:00",
+          "contact_masked": "131****9993",
+          "contact_encrypted": ""
+        }
+      ],
+      "status": "open",
+      "max_participants": null,
+      "created_at": "2026-07-21T09:00:00+08:00",
+      "reminder_job_id": null
+    },
+    {
+      "id": "act_20260726_nanjing_xuanwuhu_chenpao_001",
+      "location": "玄武湖",
+      "city": "南京",
+      "date": "2026-11-13",
+      "time": "06:00",
+      "meeting_point": "玄武湖解放门入口",
+      "activity_desc": "玄武湖晨跑团",
+      "tags": [
+        "跑步",
+        "体育"
+      ],
+      "creator": {
+        "name": "飞毛腿",
+        "gender": "男",
+        "contact_masked": "130****1001",
+        "contact_encrypted": ""
+      },
+      "participants": [
+        {
+          "name": "飞毛腿",
+          "gender": "男",
+          "joined_at": "2026-07-20T05:00:00+08:00",
+          "contact_masked": "130****1001",
+          "contact_encrypted": ""
+        },
+        {
+          "name": "小敏",
+          "gender": "女",
+          "joined_at": "2026-07-22T06:00:00+08:00",
+          "contact_masked": "130****1002",
+          "contact_encrypted": ""
+        }
+      ],
+      "status": "open",
+      "max_participants": null,
+      "created_at": "2026-07-20T05:00:00+08:00",
+      "reminder_job_id": null
+    }
+  ],
+  "meta": {
+    "last_updated": "2026-07-23T14:58:27+08:00",
+    "total_activities": 11
+  }
+}
