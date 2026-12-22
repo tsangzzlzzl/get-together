@@ -1,0 +1,235 @@
+{
+  "_说明": "旅行规划本地参考价数据（外部接口不可用/未配置时的降级来源）。金额单位：人民币元。景点门票、酒店房价均为参考价，非实时价，实际以官方/平台为准。",
+  "version": 1,
+  "defaults": {
+    "meal_prices_per_person": {
+      "breakfast": 15,
+      "lunch": 45,
+      "dinner": 65
+    },
+    "local_transport_per_person_per_day": 25,
+    "other_per_person_per_day": 0,
+    "hotel_rooms_per_room_people": 2,
+    "hotel_default_price_per_room_night": 320,
+    "transport_per_km": {
+      "train": 0.45,
+      "flight": 0.75,
+      "bus": 0.22
+    },
+    "flight_base_fare": 180
+  },
+  "cities": {
+    "杭州": {
+      "lat": 30.2741,
+      "lon": 120.1551,
+      "foods": ["西湖醋鱼", "龙井虾仁", "片儿川", "东坡肉", "葱包桧", "定胜糕"],
+      "local_transport_per_person_per_day": 25,
+      "attractions": [
+        {"name": "西湖", "ticket": 0, "hours": "全天开放", "duration_hours": 3, "note": "断桥→白堤→苏堤经典环湖"},
+        {"name": "灵隐寺", "ticket": 75, "hours": "07:00-18:00", "duration_hours": 2, "note": "飞来峰景区内，香花券另计"},
+        {"name": "飞来峰", "ticket": 45, "hours": "07:00-18:00", "duration_hours": 1.5, "note": "石窟造像"},
+        {"name": "西溪国家湿地公园", "ticket": 80, "hours": "07:30-18:30", "duration_hours": 3, "note": "电动船与摇橹船另计"},
+        {"name": "雷峰塔", "ticket": 40, "hours": "08:00-20:00", "duration_hours": 1.5, "note": "登塔俯瞰西湖"},
+        {"name": "河坊街", "ticket": 0, "hours": "全天开放", "duration_hours": 2, "note": "南宋御街历史街区，适合晚餐与伴手礼"},
+        {"name": "浙江省博物馆（孤山馆区）", "ticket": 0, "hours": "09:00-17:00（周一闭馆）", "duration_hours": 2, "note": "免费，需提前预约"},
+        {"name": "六和塔", "ticket": 20, "hours": "06:30-17:30", "duration_hours": 1, "note": "钱塘江观景"},
+        {"name": "宋城景区", "ticket": 310, "hours": "10:00-21:00", "duration_hours": 4, "note": "含《宋城千古情》演出"},
+        {"name": "杭州植物园", "ticket": 10, "hours": "07:00-17:00", "duration_hours": 2, "note": "四季赏花"}
+      ],
+      "hotels": [
+        {"name": "如家酒店（杭州西湖湖滨店）", "room_type": "大床房", "price_per_room_night": 260, "rating": 4.3, "area": "湖滨商圈"},
+        {"name": "桔子酒店（杭州武林广场店）", "room_type": "双床房", "price_per_room_night": 360, "rating": 4.5, "area": "武林广场"},
+        {"name": "全季酒店（杭州西湖湖滨店）", "room_type": "双床房", "price_per_room_night": 420, "rating": 4.6, "area": "湖滨商圈"},
+        {"name": "杭州西湖国宾馆", "room_type": "豪华双床房", "price_per_room_night": 1280, "rating": 4.8, "area": "西湖景区"}
+      ]
+    },
+    "广州": {
+      "lat": 23.1291,
+      "lon": 113.2644,
+      "foods": ["早茶点心", "烧鹅", "肠粉", "艇仔粥", "双皮奶"],
+      "local_transport_per_person_per_day": 25,
+      "attractions": [
+        {"name": "广州塔", "ticket": 150, "hours": "09:30-22:30", "duration_hours": 2, "note": "摩天轮与观景台套票另计"},
+        {"name": "沙面岛", "ticket": 0, "hours": "全天开放", "duration_hours": 2, "note": "欧陆风情建筑"},
+        {"name": "陈家祠", "ticket": 10, "hours": "09:00-17:30", "duration_hours": 1.5, "note": "岭南建筑艺术"},
+        {"name": "上下九步行街", "ticket": 0, "hours": "全天开放", "duration_hours": 2, "note": "西关美食"},
+        {"name": "白云山", "ticket": 5, "hours": "06:00-21:00", "duration_hours": 3, "note": "登高览广州城景"},
+        {"name": "珠江夜游", "ticket": 120, "hours": "19:00-22:00", "duration_hours": 1.5, "note": "游船班次可选"},
+        {"name": "北京路步行街", "ticket": 0, "hours": "全天开放", "duration_hours": 2, "note": "千年古道遗址"},
+        {"name": "广东省博物馆", "ticket": 0, "hours": "09:00-17:00（周一闭馆）", "duration_hours": 2, "note": "免费，需提前预约"}
+      ],
+      "hotels": [
+        {"name": "如家酒店（广州北京路店）", "room_type": "大床房", "price_per_room_night": 240, "rating": 4.2, "area": "北京路商圈"},
+        {"name": "全季酒店（广州天河店）", "room_type": "双床房", "price_per_room_night": 380, "rating": 4.5, "area": "天河商圈"},
+        {"name": "广州白天鹅宾馆", "room_type": "豪华双床房", "price_per_room_night": 980, "rating": 4.8, "area": "沙面岛"}
+      ]
+    },
+    "南京": {
+      "lat": 32.0603,
+      "lon": 118.7969,
+      "foods": ["鸭血粉丝汤", "盐水鸭", "汤包", "梅花糕", "牛肉锅贴"],
+      "local_transport_per_person_per_day": 25,
+      "attractions": [
+        {"name": "中山陵", "ticket": 0, "hours": "08:30-17:00（周一祭堂闭馆）", "duration_hours": 3, "note": "需预约"},
+        {"name": "玄武湖", "ticket": 0, "hours": "全天开放", "duration_hours": 2, "note": "环湖步道"},
+        {"name": "夫子庙秦淮风光带", "ticket": 0, "hours": "全天开放", "duration_hours": 2, "note": "秦淮河夜游另计"},
+        {"name": "总统府", "ticket": 35, "hours": "08:30-17:00（周一闭馆）", "duration_hours": 2, "note": "近代史遗址"},
+        {"name": "明孝陵", "ticket": 70, "hours": "06:30-18:00", "duration_hours": 2.5, "note": "钟山风景区"},
+        {"name": "南京博物院", "ticket": 0, "hours": "09:00-17:00（周一闭馆）", "duration_hours": 2.5, "note": "免费，需预约"},
+        {"name": "鸡鸣寺", "ticket": 10, "hours": "07:30-17:00", "duration_hours": 1, "note": "台城城墙可远眺玄武湖"},
+        {"name": "老门东", "ticket": 0, "hours": "全天开放", "duration_hours": 2, "note": "历史街区与美食"}
+      ],
+      "hotels": [
+        {"name": "如家酒店（南京新街口店）", "room_type": "大床房", "price_per_room_night": 250, "rating": 4.2, "area": "新街口"},
+        {"name": "全季酒店（南京夫子庙店）", "room_type": "双床房", "price_per_room_night": 390, "rating": 4.5, "area": "夫子庙"},
+        {"name": "南京金陵饭店", "room_type": "豪华双床房", "price_per_room_night": 860, "rating": 4.7, "area": "新街口"}
+      ]
+    },
+    "上海": {
+      "lat": 31.2304,
+      "lon": 121.4737,
+      "foods": ["小笼包", "生煎", "本帮红烧肉", "葱油拌面", "蟹壳黄"],
+      "local_transport_per_person_per_day": 30,
+      "attractions": [
+        {"name": "外滩", "ticket": 0, "hours": "全天开放", "duration_hours": 2, "note": "万国建筑群"},
+        {"name": "上海迪士尼乐园", "ticket": 475, "hours": "08:30-20:30", "duration_hours": 8, "note": "票价随日期浮动"},
+        {"name": "豫园", "ticket": 40, "hours": "09:00-16:30", "duration_hours": 1.5, "note": "城隍庙商圈"},
+        {"name": "东方明珠广播电视塔", "ticket": 199, "hours": "09:00-21:00", "duration_hours": 2, "note": "观景层票"},
+        {"name": "上海博物馆", "ticket": 0, "hours": "09:00-17:00（周一闭馆）", "duration_hours": 2.5, "note": "免费，需预约"},
+        {"name": "田子坊", "ticket": 0, "hours": "全天开放", "duration_hours": 1.5, "note": "石库门创意街区"},
+        {"name": "上海科技馆", "ticket": 45, "hours": "09:00-17:00（周一闭馆）", "duration_hours": 3, "note": "适合亲子"},
+        {"name": "南京路步行街", "ticket": 0, "hours": "全天开放", "duration_hours": 2, "note": "购物与夜景"}
+      ],
+      "hotels": [
+        {"name": "如家酒店（上海人民广场店）", "room_type": "大床房", "price_per_room_night": 320, "rating": 4.2, "area": "人民广场"},
+        {"name": "全季酒店（上海外滩店）", "room_type": "双床房", "price_per_room_night": 520, "rating": 4.5, "area": "外滩"},
+        {"name": "上海和平饭店", "room_type": "豪华双床房", "price_per_room_night": 1580, "rating": 4.8, "area": "外滩"}
+      ]
+    },
+    "北京": {
+      "lat": 39.9042,
+      "lon": 116.4074,
+      "foods": ["北京烤鸭", "炸酱面", "豆汁焦圈", "卤煮", "糖葫芦"],
+      "local_transport_per_person_per_day": 30,
+      "attractions": [
+        {"name": "故宫博物院", "ticket": 60, "hours": "08:30-17:00（周一闭馆）", "duration_hours": 4, "note": "需提前预约"},
+        {"name": "天安门广场", "ticket": 0, "hours": "05:00-22:00", "duration_hours": 1, "note": "需预约入广场"},
+        {"name": "八达岭长城", "ticket": 40, "hours": "07:00-17:30", "duration_hours": 4, "note": "往返交通另计"},
+        {"name": "颐和园", "ticket": 30, "hours": "06:30-18:00", "duration_hours": 3, "note": "联票另计"},
+        {"name": "天坛公园", "ticket": 15, "hours": "06:00-21:00", "duration_hours": 2, "note": "祈年殿联票另计"},
+        {"name": "南锣鼓巷", "ticket": 0, "hours": "全天开放", "duration_hours": 2, "note": "胡同美食"},
+        {"name": "国家博物馆", "ticket": 0, "hours": "09:00-17:00（周一闭馆）", "duration_hours": 3, "note": "免费，需预约"},
+        {"name": "什刹海", "ticket": 0, "hours": "全天开放", "duration_hours": 2, "note": "胡同与湖景"}
+      ],
+      "hotels": [
+        {"name": "如家酒店（北京前门店）", "room_type": "大床房", "price_per_room_night": 300, "rating": 4.2, "area": "前门"},
+        {"name": "全季酒店（北京王府井店）", "room_type": "双床房", "price_per_room_night": 480, "rating": 4.5, "area": "王府井"},
+        {"name": "北京饭店", "room_type": "豪华双床房", "price_per_room_night": 1280, "rating": 4.7, "area": "王府井"}
+      ]
+    },
+    "成都": {
+      "lat": 30.5728,
+      "lon": 104.0668,
+      "foods": ["火锅", "串串香", "担担面", "钟水饺", "兔头"],
+      "local_transport_per_person_per_day": 25,
+      "attractions": [
+        {"name": "成都大熊猫繁育研究基地", "ticket": 55, "hours": "07:30-18:00", "duration_hours": 3, "note": "建议上午前往"},
+        {"name": "宽窄巷子", "ticket": 0, "hours": "全天开放", "duration_hours": 2, "note": "老成都街区"},
+        {"name": "锦里古街", "ticket": 0, "hours": "全天开放", "duration_hours": 2, "note": "武侯祠旁"},
+        {"name": "武侯祠", "ticket": 50, "hours": "08:00-18:00", "duration_hours": 2, "note": "三国文化"},
+        {"name": "杜甫草堂", "ticket": 50, "hours": "08:00-18:00", "duration_hours": 2, "note": "诗圣故居"},
+        {"name": "春熙路", "ticket": 0, "hours": "全天开放", "duration_hours": 1.5, "note": "购物美食"},
+        {"name": "人民公园", "ticket": 0, "hours": "06:00-22:00", "duration_hours": 1.5, "note": "鹤鸣茶社盖碗茶"},
+        {"name": "四川博物院", "ticket": 0, "hours": "09:00-17:00（周一闭馆）", "duration_hours": 2, "note": "免费，需预约"}
+      ],
+      "hotels": [
+        {"name": "如家酒店（成都春熙路店）", "room_type": "大床房", "price_per_room_night": 230, "rating": 4.2, "area": "春熙路"},
+        {"name": "全季酒店（成都宽窄巷子店）", "room_type": "双床房", "price_per_room_night": 360, "rating": 4.5, "area": "宽窄巷子"},
+        {"name": "成都锦江宾馆", "room_type": "豪华双床房", "price_per_room_night": 780, "rating": 4.7, "area": "锦江"}
+      ]
+    },
+    "西安": {
+      "lat": 34.3416,
+      "lon": 108.9398,
+      "foods": ["肉夹馍", "羊肉泡馍", "凉皮", "biangbiang 面", "甑糕"],
+      "local_transport_per_person_per_day": 25,
+      "attractions": [
+        {"name": "秦始皇兵马俑博物馆", "ticket": 120, "hours": "08:30-17:00", "duration_hours": 3, "note": "往返交通另计"},
+        {"name": "大雁塔", "ticket": 40, "hours": "08:00-18:00", "duration_hours": 1.5, "note": "登塔另计"},
+        {"name": "西安城墙", "ticket": 54, "hours": "08:00-22:00", "duration_hours": 2, "note": "可骑行环城"},
+        {"name": "回民街", "ticket": 0, "hours": "全天开放", "duration_hours": 2, "note": "美食街区"},
+        {"name": "陕西历史博物馆", "ticket": 0, "hours": "08:30-17:00（周一闭馆）", "duration_hours": 3, "note": "免费，需预约"},
+        {"name": "大唐不夜城", "ticket": 0, "hours": "全天开放", "duration_hours": 2, "note": "夜景"},
+        {"name": "钟鼓楼", "ticket": 30, "hours": "08:30-20:30", "duration_hours": 1, "note": "联票另计"},
+        {"name": "华清宫", "ticket": 120, "hours": "07:00-18:00", "duration_hours": 3, "note": "骊山脚下"}
+      ],
+      "hotels": [
+        {"name": "如家酒店（西安钟楼店）", "room_type": "大床房", "price_per_room_night": 240, "rating": 4.2, "area": "钟楼"},
+        {"name": "全季酒店（西安大雁塔店）", "room_type": "双床房", "price_per_room_night": 380, "rating": 4.5, "area": "大雁塔"},
+        {"name": "西安钟楼饭店", "room_type": "豪华双床房", "price_per_room_night": 720, "rating": 4.6, "area": "钟楼"}
+      ]
+    },
+    "厦门": {
+      "lat": 24.4798,
+      "lon": 118.0894,
+      "foods": ["沙茶面", "海蛎煎", "土笋冻", "姜母鸭", "花生汤"],
+      "local_transport_per_person_per_day": 25,
+      "attractions": [
+        {"name": "鼓浪屿", "ticket": 35, "hours": "全天（轮渡 07:00-19:00）", "duration_hours": 5, "note": "往返船票另计"},
+        {"name": "曾厝垵", "ticket": 0, "hours": "全天开放", "duration_hours": 2, "note": "文艺渔村"},
+        {"name": "南普陀寺", "ticket": 0, "hours": "04:00-18:00", "duration_hours": 1.5, "note": "免费"},
+        {"name": "厦门大学", "ticket": 0, "hours": "08:00-18:00", "duration_hours": 2, "note": "需提前预约入校"},
+        {"name": "环岛路", "ticket": 0, "hours": "全天开放", "duration_hours": 2, "note": "骑行看海"},
+        {"name": "胡里山炮台", "ticket": 25, "hours": "07:30-18:00", "duration_hours": 1.5, "note": "邻环岛路"},
+        {"name": "中山路步行街", "ticket": 0, "hours": "全天开放", "duration_hours": 2, "note": "骑楼美食"},
+        {"name": "厦门园林植物园", "ticket": 30, "hours": "06:30-18:00", "duration_hours": 3, "note": "雨林区与多肉区"}
+      ],
+      "hotels": [
+        {"name": "如家酒店（厦门中山路店）", "room_type": "大床房", "price_per_room_night": 250, "rating": 4.2, "area": "中山路"},
+        {"name": "全季酒店（厦门曾厝垵店）", "room_type": "双床房", "price_per_room_night": 390, "rating": 4.5, "area": "曾厝垵"},
+        {"name": "厦门鹭江宾馆", "room_type": "豪华双床房", "price_per_room_night": 880, "rating": 4.7, "area": "中山路"}
+      ]
+    },
+    "苏州": {
+      "lat": 31.2989,
+      "lon": 120.5853,
+      "foods": ["松鼠桂鱼", "响油鳝糊", "苏式汤面", "蟹壳黄", "糖粥"],
+      "local_transport_per_person_per_day": 25,
+      "attractions": [
+        {"name": "拙政园", "ticket": 80, "hours": "07:30-17:30", "duration_hours": 2.5, "note": "苏州古典园林"},
+        {"name": "苏州博物馆", "ticket": 0, "hours": "09:00-17:00（周一闭馆）", "duration_hours": 2, "note": "免费，需预约"},
+        {"name": "平江路历史街区", "ticket": 0, "hours": "全天开放", "duration_hours": 2, "note": "水乡古街"},
+        {"name": "虎丘", "ticket": 70, "hours": "07:30-17:30", "duration_hours": 2, "note": "吴中第一名胜"},
+        {"name": "留园", "ticket": 55, "hours": "07:30-17:30", "duration_hours": 2, "note": "四大名园"},
+        {"name": "山塘街", "ticket": 0, "hours": "全天开放", "duration_hours": 2, "note": "夜游古运河"},
+        {"name": "狮子林", "ticket": 40, "hours": "07:30-17:30", "duration_hours": 1.5, "note": "假山迷宫"},
+        {"name": "金鸡湖", "ticket": 0, "hours": "全天开放", "duration_hours": 2, "note": "现代苏州夜景"}
+      ],
+      "hotels": [
+        {"name": "如家酒店（苏州观前街店）", "room_type": "大床房", "price_per_room_night": 250, "rating": 4.2, "area": "观前街"},
+        {"name": "全季酒店（苏州平江路店）", "room_type": "双床房", "price_per_room_night": 400, "rating": 4.5, "area": "平江路"},
+        {"name": "苏州南园宾馆", "room_type": "豪华双床房", "price_per_room_night": 920, "rating": 4.7, "area": "网师园旁"}
+      ]
+    }
+  },
+  "transport": {
+    "routes": {
+      "广州-杭州": {
+        "options": [
+          {"name": "高铁二等座 G86", "mode": "train", "price_per_person": 720, "duration_minutes": 360, "note": "广州南→杭州东，约 6 小时"},
+          {"name": "普速列车硬卧", "mode": "train", "price_per_person": 360, "duration_minutes": 1020, "note": "广州→杭州南，约 17 小时"},
+          {"name": "直飞经济舱", "mode": "flight", "price_per_person": 780, "duration_minutes": 145, "note": "广州白云→杭州萧山，参考票价随日期浮动"},
+          {"name": "长途客车", "mode": "bus", "price_per_person": 280, "duration_minutes": 900, "note": "耗时较长，仅作最低价备选"}
+        ]
+      },
+      "杭州-广州": {
+        "options": [
+          {"name": "高铁二等座 G85", "mode": "train", "price_per_person": 720, "duration_minutes": 360, "note": "杭州东→广州南，约 6 小时"},
+          {"name": "普速列车硬卧", "mode": "train", "price_per_person": 360, "duration_minutes": 1020, "note": "杭州南→广州，约 17 小时"},
+          {"name": "直飞经济舱", "mode": "flight", "price_per_person": 780, "duration_minutes": 145, "note": "杭州萧山→广州白云，参考票价随日期浮动"},
+          {"name": "长途客车", "mode": "bus", "price_per_person": 280, "duration_minutes": 900, "note": "耗时较长，仅作最低价备选"}
+        ]
+      }
+    }
+  }
+}

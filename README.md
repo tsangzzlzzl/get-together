@@ -388,11 +388,16 @@ python scripts/send_sms.py \
 | `scripts/activity_rules.py` | 加入/退出/满员/时段冲突/过期/费用分摊 纯函数 |
 | `scripts/validate_data.py` | 活动数据校验（`--fix-dates` 可把演示日期平移到今天） |
 | `scripts/export_data.py` | 活动数据导出（JSON/CSV，默认脱敏联系方式） |
+| `scripts/travel_providers.py` | 旅行价格数据源适配：外部查询（可选）+ 超时重试缓存 + 参考价降级 + 时效标注 |
+| `scripts/travel_planner.py` | 旅行规划引擎：输入解析、逐日行程生成、预算汇总与超支判断、文本/JSON 输出 |
+| `scripts/travel_web.py` | 本地旅行规划 Web 页面：展示行程、手动增删/调整每日项并实时重算预算（仅绑定 127.0.0.1） |
 | `tests/` | 单元测试（`python -m unittest discover -s tests`） |
 | `config/matching_rules.json` | 四级匹配规则与提醒阈值 |
 | `config/tags.json` | 兴趣标签体系（校验脚本读取） |
 | `config/spots.json` | 打卡点与游玩路线样本 |
-| `.env.example` | 环境变量示例（数据目录 / 短信凭据 / 模型服务） |
+| `config/travel_reference.json` | 旅行参考价数据（城市景点/酒店/餐饮/交通参考价，外部不可用时降级来源） |
+| `config/travel_sources.json` | 旅行外部数据源配置模板（默认关闭，密钥仅环境变量） |
+| `.env.example` | 环境变量示例（数据目录 / 短信凭据 / 模型服务 / 旅行数据源） |
 
 ## 许可证
 
