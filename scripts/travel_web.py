@@ -208,7 +208,6 @@ function renderSummary() {
   if (!state) { el.style.display = "none"; return; }
   el.style.display = "";
   const s = state.summary, trip = state.trip;
-  const s2 = state.days[0] && state.days[state.days.length - 1];
   let catsHtml = "";
   Object.keys(CATEGORY_LABELS).forEach(function(key) {
     const cat = (s.by_category && s.by_category[key]) || {label: CATEGORY_LABELS[key], amount: 0};

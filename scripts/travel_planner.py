@@ -39,6 +39,8 @@ DEFAULT_UNIT = {"transport": "人", "lodging": "间/晚", "tickets": "人", "foo
 
 _CN_DIGITS = {"零": 0, "一": 1, "二": 2, "两": 2, "三": 3, "四": 4, "五": 5,
               "六": 6, "七": 7, "八": 8, "九": 9}
+_CN_UNITS = {"十": 10, "百": 100, "千": 1000}
+_CN_BIG_UNITS = {"万": 10000, "亿": 100000000}
 
 
 def _now_iso():
@@ -66,6 +68,38 @@ def _cn_to_int(raw):
     return None
 
 
+def _cn_to_number(raw):
+    """中文数字（含十/百/千/万/亿）转数值；无法解析返回 None。"""
+    if raw is None:
+        return None
+    text = str(raw).strip()
+    if not text:
+        return None
+    if text.isdigit():
+        return int(text)
+    total, section, number = 0, 0, 0
+    for ch in text:
+        if ch in _CN_DIGITS:
+            number = _CN_DIGITS[ch]
+        elif ch in _CN_UNITS:
+            unit = _CN_UNITS[ch]
+            section += (number or 1) * unit
+            number = 0
+        elif ch in _CN_BIG_UNITS:
+            section += number
+            total += (section or 1) * _CN_BIG_UNITS[ch]
+            section, number = 0, 0
+        else:
+            return None
+    return total + section + number
+
+
+# 城市名（2-6 个汉字）后必须跟终止边界，避免贪婪吞掉后续动词/地点
+_CITY = r"[\u4e00-\u9fa5]{2,6}?"
+_ORIGIN_BOUNDARY = r"(?=要去|想去|打算去|准备去|去|到|往|出发|启程|旅游|旅行|玩|度假|出差|住|呆|待|\d|[，,。；;！!\s]|$)"
+_DEST_BOUNDARY = r"(?=玩|旅游|旅行|逛|度假|出差|住|呆|待|\d|[，,。；;！!\s]|$)"
+
+
 def parse_request(text):
     """解析中文自然语言旅行需求，缺失字段返回 None。"""
     text = (text or "").strip()
@@ -74,9 +108,9 @@ def parse_request(text):
 
     # 出发地
     patterns = [
-        r"(?:我?目前在|我?现在在|人在|出发地[:：]?)\s*([\u4e00-\u9fa5]{2,6})",
-        r"从([\u4e00-\u9fa5]{2,6}?)(?:出发|启程)",
-        r"从([\u4e00-\u9fa5]{2,6})去",
+        r"(?:我?目前在|我?现在在|人在|出发地\s*[:：]?)\s*(" + _CITY + r")\s*" + _ORIGIN_BOUNDARY,
+        r"从\s*(" + _CITY + r")\s*(?:出发|启程|到|去|前往|至)",
+        r"由\s*(" + _CITY + r")\s*(?:出发|启程|到|去|前往|至)",
     ]
     for pat in patterns:
         m = re.search(pat, text)
@@ -88,8 +122,8 @@ def parse_request(text):
 
     # 目的地
     dest_patterns = [
-        r"目的地[:：]?\s*([\u4e00-\u9fa5]{2,6})",
-        r"(?:要去|想去|打算去|准备去|去)\s*([\u4e00-\u9fa5]{2,6}?)(?=玩|旅游|旅行|逛|度假|出差|住|呆|待|\d|[，,。；;！!\s]|$)",
+        r"目的地\s*[:：]?\s*(" + _CITY + r")\s*" + _DEST_BOUNDARY,
+        r"(?:要去|想去|打算去|准备去|去|到|往|前往)\s*(" + _CITY + r")\s*" + _DEST_BOUNDARY,
     ]
     for pat in dest_patterns:
         m = re.search(pat, text)
@@ -104,13 +138,20 @@ def parse_request(text):
 
     # 总预算
     budget_patterns = [
-        r"预算(?:为|是|有)?\s*(\d+(?:\.\d+)?)\s*(万)?\s*元?",
+        r"预算(?:为|是|有|大概|大约)?\s*(\d+(?:\.\d+)?|[一二两三四五六七八九十百千万亿]+)\s*(万)?\s*元?",
         r"(\d+(?:\.\d+)?)\s*(万)?\s*元(?:预算)?",
     ]
     for pat in budget_patterns:
         m = re.search(pat, text)
         if m:
-            value = float(m.group(1))
+            raw = m.group(1)
+            if raw.isdigit() or "." in raw:
+                value = float(raw)
+            else:
+                number = _cn_to_number(raw)
+                if number is None:
+                    continue
+                value = float(number)
             if m.group(2):
                 value *= 10000.0
             result["budget"] = value
@@ -130,6 +171,27 @@ def parse_request(text):
                 break
 
     return result
+
+
+def _as_int(value, field):
+    """严格整数校验：拒绝 bool/None/小数/非数字字符串。"""
+    if isinstance(value, bool) or value is None:
+        raise ValueError("%s 必须为整数" % field)
+    if isinstance(value, int):
+        return value
+    if isinstance(value, float):
+        if not value.is_integer():
+            raise ValueError("%s 必须为整数" % field)
+        return int(value)
+    if isinstance(value, str):
+        text = value.strip()
+        if not text:
+            raise ValueError("%s 必须为整数" % field)
+        try:
+            return int(text)
+        except ValueError:
+            raise ValueError("%s 必须为整数" % field)
+    raise ValueError("%s 必须为整数" % field)
 
 
 def _as_number(value, field, minimum=None, allow_zero=True):
@@ -235,19 +297,18 @@ def generate_itinerary(origin, destination, days, budget, people,
     if not destination:
         raise ValueError("目的地不能为空")
     try:
-        days_int = int(days)
-    except (TypeError, ValueError):
+        days_int = _as_int(days, "天数")
+    except ValueError:
         raise ValueError("天数必须为整数")
     if days_int < 1:
         raise ValueError("天数必须 >= 1")
     if days_int > 60:
         raise ValueError("天数过大（最多 60 天）")
-    try:
-        people_int = int(people)
-    except (TypeError, ValueError):
-        raise ValueError("人数必须为整数")
+    people_int = _as_int(people, "人数")
     if people_int < 1:
         raise ValueError("人数必须 >= 1")
+    if people_int > 100:
+        raise ValueError("人数过大（最多 100 人）")
     budget_num = _as_number(budget, "预算", minimum=0)
     start = _normalize_start_date(start_date)
     client = client or ProviderClient()

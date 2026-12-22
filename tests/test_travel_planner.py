@@ -72,6 +72,34 @@ class TestParseRequest(unittest.TestCase):
         self.assertEqual(parsed["budget"], 10000.0)
         self.assertEqual(parsed["people"], 4)
 
+    def test_no_punctuation_input(self):
+        parsed = PL.parse_request("我目前在广州要去杭州玩5天，预算5000元，人数3人")
+        self.assertEqual(parsed["origin"], "广州")
+        self.assertEqual(parsed["destination"], "杭州")
+        self.assertEqual(parsed["days"], 5)
+        self.assertEqual(parsed["budget"], 5000.0)
+        self.assertEqual(parsed["people"], 3)
+        it = PL.generate_itinerary(parsed["origin"], parsed["destination"], parsed["days"],
+                                   parsed["budget"], parsed["people"],
+                                   start_date=START, client=make_client())
+        self.assertAlmostEqual(it["summary"]["total"], 10470.0, places=2)
+
+    def test_from_a_to_b_phrasing(self):
+        parsed = PL.parse_request("从广州到杭州玩5天，预算5000元，人数3人")
+        self.assertEqual(parsed["origin"], "广州")
+        self.assertEqual(parsed["destination"], "杭州")
+        self.assertEqual(parsed["days"], 5)
+        self.assertEqual(parsed["budget"], 5000.0)
+        self.assertEqual(parsed["people"], 3)
+
+    def test_chinese_budget_numeral(self):
+        parsed = PL.parse_request("从广州到杭州玩5天，预算五千元，人数2人")
+        self.assertEqual(parsed["origin"], "广州")
+        self.assertEqual(parsed["destination"], "杭州")
+        self.assertEqual(parsed["budget"], 5000.0)
+        parsed = PL.parse_request("从广州到杭州玩5天，预算一万五千元，人数2人")
+        self.assertEqual(parsed["budget"], 15000.0)
+
 
 class TestGenerateExample(unittest.TestCase):
     def test_trip_meta_and_days(self):
@@ -208,6 +236,19 @@ class TestGenerateExample(unittest.TestCase):
             PL.generate_itinerary("广州", "杭州", 5, -1, 3, client=client)
         with self.assertRaises(ValueError):
             PL.generate_itinerary("广州", "杭州", 5, 5000, 0, client=client)
+
+    def test_days_people_type_and_upper_bounds(self):
+        client = make_client()
+        with self.assertRaises(ValueError):
+            PL.generate_itinerary("广州", "杭州", True, 5000, 3, client=client)
+        with self.assertRaises(ValueError):
+            PL.generate_itinerary("广州", "杭州", 5, 5000, True, client=client)
+        with self.assertRaises(ValueError):
+            PL.generate_itinerary("广州", "杭州", 5.5, 5000, 3, client=client)
+        with self.assertRaises(ValueError):
+            PL.generate_itinerary("广州", "杭州", 61, 5000, 3, client=client)
+        with self.assertRaises(ValueError):
+            PL.generate_itinerary("广州", "杭州", 5, 5000, 101, client=client)
 
     def test_unknown_city_degrades_not_crash(self):
         it = PL.generate_itinerary("火星", "月球", 3, 5000, 2,
